@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/overpass';
+
+@theme {
+  --font-sans: 'Overpass Variable', system-ui, sans-serif;
+
+  --color-aggie: #004684;
+  --color-aggie-dark: #00355f;
+  --color-gold: #fdb927;
+  --color-navy: #0a2540;
+  --color-ink: #1c242d;
+  --color-body: #3f4b57;
+  --color-muted: #5c6874;
+  --color-line: #dde3e9;
+  --color-ground: #f3f5f7;
+
+  --color-available: #35b36f;
+  --color-occupied: #c22f36;
+  --color-offline: #7d8690;
+
+  --animate-arrive: arrive 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-tick: tick 0.35s ease-out;
+  --animate-beat: beat 2.4s ease-in-out infinite;
+
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(-10px); background-color: rgb(0 70 132 / 0.1); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes tick {
+    from { opacity: 0.2; transform: translateY(0.18em); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes beat {
+    50% { opacity: 0.45; }
+  }
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-ground font-sans text-ink antialiased; }
+  * { scrollbar-width: thin; scrollbar-color: #aeb8c2 transparent; }
+  html { scrollbar-width: auto; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-aggie); outline-offset: 2px; }
+}
+
+/* ---- Campus map --------------------------------------------------------- */
+
+/* Drawn on the canvas below. These are only for pointing, focus and screen readers. */
+.stall { fill: transparent; stroke: #fff; stroke-width: 0; cursor: pointer; vector-effect: non-scaling-stroke; }
+.stall:focus { outline: none; }
+.stall:hover { stroke-width: 2.5px; }
+.stall:focus-visible { stroke-width: 3.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
