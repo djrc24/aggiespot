@@ -117,7 +117,7 @@ export function PermitsPage() {
       </div>
 
       <p className="mt-11 max-w-[76ch] border-t border-line pt-4 text-sm leading-relaxed text-muted">
-        Rates and rules are from A&amp;T Parking &amp; Transportation Services as of December 2026. AggieSpot is a team engineering
+        Rates and rules are from A&amp;T Parking &amp; Transportation Services as of December 2026. AggieSpot is an engineering
         project and doesn’t sell permits, so check with the parking office before you buy.
       </p>
     </div>

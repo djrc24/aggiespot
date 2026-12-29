@@ -46,7 +46,7 @@ git push
 | Map | Drivers | Every space on campus, destination search, permit and accessible filters, lot and space details |
 | Lots | Drivers | All locations side by side, sortable, with the driver's saved lots |
 | Permits & rates | Drivers | What each permit costs and where it works |
-| Sensors | The project team | Every sensor's reading and status, the event log, pause and resume |
+| Sensors | Technical visitors | Every sensor's reading and status, the event log, pause and resume |
 | About | Anyone curious | How detection works, how the map was made, how the site is built |
 
 ## How the data flows

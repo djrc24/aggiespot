@@ -8,7 +8,7 @@ import { SensorDemo } from './SensorDemo'
 const PROJECT = [
   ['Project name', 'AggieSpot Parking App'],
   ['Institution', 'North Carolina A&T State University'],
-  ['Project type', 'Team Engineering Project'],
+  ['Project type', 'Engineering Project'],
   ['Core technology', 'Magnetic Vehicle Detection and Parking Occupancy Monitoring'],
 ]
 
