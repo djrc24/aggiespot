@@ -41,7 +41,7 @@ export function MapPage() {
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0
     window.scrollTo(0, 0)
-  }, [lot, space])
+  }, [lot, space, to])
 
   const hour = new Date().getHours()
   const rows = useMemo(() => rankLots(state, { to, permit, accessible, hour }), [state, to, permit, accessible, hour])

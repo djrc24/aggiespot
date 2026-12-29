@@ -1,5 +1,5 @@
 import { Building2, CircleParking, Search, SquareParking, X } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { searchCampus, type SearchResult } from '@/store/queries'
 
 const ICONS = { place: Building2, lot: CircleParking, space: SquareParking }
@@ -13,12 +13,22 @@ interface SearchBoxProps {
 
 /** One box for buildings, lots and space numbers. */
 export function SearchBox({ initial, onPick, onClear }: SearchBoxProps) {
+  const box = useRef<HTMLDivElement>(null)
   const listId = useId()
   const [text, setText] = useState(initial)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const results = open ? searchCampus(text) : []
   const showing = open && text.trim() !== ''
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (e: MouseEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [open])
 
   const pick = (result: SearchResult | undefined) => {
     if (!result) return
@@ -35,7 +45,13 @@ export function SearchBox({ initial, onPick, onClear }: SearchBoxProps) {
   }
 
   return (
-    <div className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
+    <div
+      ref={box}
+      className="relative scroll-mt-18"
+      // Phones drop focus with nowhere to go when a result is tapped or the keyboard is
+      // put away. Closing then would remove the result before the tap lands on it.
+      onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+    >
       <Search className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-muted" aria-hidden />
       <input
         type="text"
@@ -48,7 +64,11 @@ export function SearchBox({ initial, onPick, onClear }: SearchBoxProps) {
         autoComplete="off"
         placeholder="Where are you headed?"
         value={text}
-        onFocus={(e) => e.target.select()}
+        onFocus={(e) => {
+          e.target.select()
+          // On phones, move up so the results aren't behind the keyboard.
+          if (window.innerWidth < 768) box.current?.scrollIntoView({ block: 'start' })
+        }}
         onChange={(e) => { setText(e.target.value); setActive(0); setOpen(true) }}
         onKeyDown={onKeyDown}
         className="h-12 w-full rounded-lg border border-[#a9b5c1] bg-white pt-0.5 pr-11 pl-11 text-[17px] font-medium text-ink placeholder:font-normal placeholder:text-muted"
@@ -77,9 +97,9 @@ export function SearchBox({ initial, onPick, onClear }: SearchBoxProps) {
                   id={`${listId}-${i}`}
                   role="option"
                   aria-selected={i === active}
-                  // Keeps focus in the box, so the click lands before the list closes.
-                  onPointerDown={(e) => e.preventDefault()}
-                  onPointerEnter={() => setActive(i)}
+                  // Keeps the cursor in the box.
+                  onMouseDown={(e) => e.preventDefault()}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
                   onClick={() => pick(result)}
                   className="flex cursor-pointer items-center gap-3 px-4 py-2.5 aria-selected:bg-ground"
                 >

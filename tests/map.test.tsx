@@ -171,6 +171,30 @@ describe('finding parking', () => {
     expect(lotRows()[0].textContent).toContain('Obermeyer Parking Deck')
   })
 
+  test('a tap still picks a result when a phone takes focus off the box first', async () => {
+    const user = open()
+    const scrollTo = vi.spyOn(window, 'scrollTo')
+    await user.type(search(), 'library')
+    fireEvent.blur(search(), { relatedTarget: null })
+    scrollTo.mockClear()
+    fireEvent.click(screen.getByRole('option', { name: /Bluford Library/ }))
+    expect(await screen.findByText('Closest to Bluford Library')).toBeTruthy()
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith(0, 0))
+  })
+
+  test('the results close on a click elsewhere or when tabbing away', async () => {
+    const user = open()
+    await user.type(search(), 'library')
+    await user.click(screen.getByRole('heading', { name: 'Find parking' }))
+    expect(screen.queryByRole('option', { name: /Bluford Library/ })).toBeNull()
+    await user.clear(search())
+    await user.type(search(), 'library')
+    expect(screen.getByRole('option', { name: /Bluford Library/ })).toBeTruthy()
+    await user.tab()
+    await user.tab()
+    expect(screen.queryByRole('option', { name: /Bluford Library/ })).toBeNull()
+  })
+
   test('the keyboard can pick a result', async () => {
     const user = open()
     await user.type(search(), '22-14{Enter}')
